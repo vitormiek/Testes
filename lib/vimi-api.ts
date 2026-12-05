@@ -22,3 +22,5 @@ export async function submitLead(payload: Record<string, unknown>) {
   if (!response.ok) throw new Error(data.error || "Falha ao registrar lead");
   return data;
 }
+
+export async function getPublishedPost(slug:string){const response=await fetch(VIMI_API+"?action=post&slug="+encodeURIComponent(slug),{cache:"no-store"});if(response.status===404)return null;if(!response.ok)throw new Error("Falha ao carregar artigo");const data=await response.json();return data.post||null;}

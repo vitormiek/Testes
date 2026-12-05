@@ -35,7 +35,7 @@ function dateLabel(value:string|null){
 }
 
 function ArticleCard({post}:{post:InsightPost}){
-  return <a className="news-feed-card" href={"#"+post.slug} id={"feed-"+post.slug}>
+  return <a className="news-feed-card" href={"/insights/"+post.slug} id={"feed-"+post.slug}>
     <div className="news-feed-art">
       {post.cover_image_url ? <img src={post.cover_image_url} alt="" /> : <div className="news-art-fallback"><span>vimi</span><i></i></div>}
       <span className="news-category">{post.category}</span>

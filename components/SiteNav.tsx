@@ -7,8 +7,9 @@ export function SiteNav() {
         <a href="/segmentos">Segmentos</a>
         <a href="/ecossistema">Ecossistema</a>
         <a href="/insights">Insights</a>
+<a href="/sobre">Sobre</a>
       </nav>
-      <a className="pill primary" href="/#diagnostico">Começar <span>↗</span></a>
+      <a className="pill primary" href="/#diagnostico">Fale conosco <span>↗</span></a>
     </header>
   );
 }

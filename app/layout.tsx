@@ -3,9 +3,10 @@ import "./globals.css";
 import "./motion.css";
 import "./conversion.css";
 import "./blog.css";
+import "./editorial-v2.css";
 
 export const metadata: Metadata = {
-  title: "Vimi — Seu site. Sempre evoluindo.",
+  title: "Vimi — Seu site sempre evoluindo",
   description: "Sites conectados ao marketing, dados e vendas. Criação, gestão, integrações e evolução contínua em uma única operação.",
   robots: { index: false, follow: false }
 };

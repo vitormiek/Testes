@@ -60,8 +60,8 @@ export function LeadWizard() {
       <div className="lead-success">
         <div className="success-icon">✓</div>
         <span className="eyebrow">Diagnóstico recebido</span>
-        <h3>Agora temos contexto para uma conversa melhor.</h3>
-        <p>Seu cenário já foi registrado na base comercial da Vimi. A próxima camada conecta este fluxo ao CRM.</p>
+        <h3>Recebemos suas informações.</h3>
+        <p>Obrigado por compartilhar seu projeto. Suas informações foram registradas para que possamos avaliar suas necessidades e preparar o contato.</p>
       </div>
     );
   }
@@ -71,7 +71,7 @@ export function LeadWizard() {
       <div className="wizard-top">
         <div>
           <span className="eyebrow dark">Vimi Match</span>
-          <h3>Conte o cenário. Nós organizamos o próximo passo.</h3>
+          <h3>Conte um pouco sobre seu projeto.</h3>
         </div>
         <span className="step-label">{Math.min(step + 1, 4)} / 4</span>
       </div>
@@ -95,6 +95,7 @@ export function LeadWizard() {
               </button>
             ))}
           </div>
+          {step>0&&<button type="button" className="back" onClick={()=>setStep(step-1)}>← Voltar</button>}
         </div>
       ) : (
         <form className="lead-form" onSubmit={submit}>

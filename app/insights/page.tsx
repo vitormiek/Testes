@@ -43,7 +43,7 @@ export default async function InsightsPage(){
             <div className="newsroom-title-row">
               <div>
                 <span className="eyebrow">Caderno digital</span>
-                <h1>Ideias para uma web que não fica parada.</h1>
+                <h1>Marketing, tecnologia e negócios digitais.</h1>
               </div>
               <p>Conteúdo para quem precisa entender tecnologia sem transformar o negócio em uma conversa técnica.</p>
             </div>
@@ -59,7 +59,7 @@ export default async function InsightsPage(){
             <div className="newsroom-label-row"><span>Em destaque</span><small>Vimi Insights · seleção editorial</small></div>
 
             {featured ? <div className="newsroom-lead-grid">
-              <a id={featured.slug} className="newsroom-lead" href={"#feed-"+featured.slug}>
+              <a id={featured.slug} className="newsroom-lead" href={"/insights/"+featured.slug}>
                 <NewsArt post={featured}/>
                 <div className="newsroom-lead-copy">
                   <span className="news-category">{featured.category}</span>
@@ -70,13 +70,13 @@ export default async function InsightsPage(){
               </a>
 
               <div className="newsroom-side">
-                {side.map((post,index)=><a className="newsroom-side-story no-thumb" id={post.slug} href={"#feed-"+post.slug} key={post.id}>
+                {side.map((post)=><a className="newsroom-side-story no-thumb" id={post.slug} href={"/insights/"+post.slug} key={post.id}>
                   <div>
                     <span className="news-category">{post.category}</span>
                     <h3>{post.title}</h3>
                     <div className="newsroom-byline"><span>{dateLabel(post.published_at)}</span></div>
                   </div>
-                  <b>0{index+2}</b>
+                  
                 </a>)}
 
                 <a className="newsroom-side-cta" href="/solucoes">
@@ -96,7 +96,7 @@ export default async function InsightsPage(){
           <div className="container">
             <div>
               <span className="eyebrow">Vimi Insights</span>
-              <h2>Menos ruído. Mais clareza para decidir.</h2>
+              <h2>Converse com a Vimi sobre seu projeto.</h2>
             </div>
             <p>Estratégia, tecnologia, marketing e crescimento traduzidos para quem precisa fazer a presença digital trabalhar pelo negócio.</p>
             <a className="pill primary" href="/#diagnostico">Falar com a Vimi <span>↗</span></a>

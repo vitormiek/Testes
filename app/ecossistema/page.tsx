@@ -15,11 +15,11 @@ const groups=[
 export default function EcossistemaPage(){
   return <>
     <MotionEffects/><SiteNav/>
-    <main className="marketing-page">
-      <section className="page-hero"><div className="container"><span className="eyebrow">Ecossistema Vimi</span><h1>Tecnologia por trás. Simplicidade na frente.</h1><p>Você não precisa administrar uma pilha de ferramentas. A Vimi organiza as conexões necessárias para que sua presença digital funcione como uma operação única.</p><a className="pill primary" href="/#diagnostico">Quero conectar minha operação <span>↗</span></a></div></section>
+    <main className="marketing-page v2-eco-page">
+      <section className="page-hero"><div className="container"><span className="eyebrow">Ecossistema Vimi</span><h1>Ferramentas que fazem seu site funcionar melhor.</h1><p>Você não precisa administrar uma pilha de ferramentas. A Vimi organiza as conexões necessárias para que sua presença digital funcione como uma operação única.</p><a className="pill primary" href="/#diagnostico">Quero conectar minha operação <span>↗</span></a></div></section>
       <EcosystemStackMarquee />
-      <section className="section" id="ecossistema-modulos"><div className="container ecosystem-page-grid">{groups.map(([title,text,tools])=><article className="ecosystem-page-card" key={title}><div className="ecosystem-orbit"></div><h2>{title}</h2><p>{text}</p><span>{tools}</span></article>)}</div></section>
-      <section className="section soft"><div className="container tech-explainer"><div><span className="eyebrow dark">Sem jargão desnecessário</span><h2>A ferramenta é meio. O resultado é o que importa.</h2></div><p>Não empurramos tecnologia porque está na moda. Escolhemos e conectamos o que fizer sentido para a operação, o orçamento e a maturidade da empresa.</p></div></section>
+      <section className="section" id="ecossistema-modulos"><div className="container ecosystem-page-grid">{groups.map(([title,text,tools])=><article className="ecosystem-page-card" key={title}><h2>{title}</h2><p>{text}</p><span>{tools}</span></article>)}</div></section>
+      <section className="section soft"><div className="container tech-explainer"><div><span className="eyebrow dark">Sem jargão desnecessário</span><h2>Escolhemos a tecnologia conforme sua necessidade.</h2></div><p>Não empurramos tecnologia porque está na moda. Escolhemos e conectamos o que fizer sentido para a operação, o orçamento e a maturidade da empresa.</p></div></section>
       <section className="section"><div className="container centered-cta"><span className="eyebrow dark">Já usa alguma dessas ferramentas?</span><h2>Ótimo. A Vimi pode trabalhar ao redor do que já funciona.</h2><p>E, quando algo precisa mudar, estruturamos a transição sem transformar a tecnologia em protagonista da conversa.</p><a className="pill primary" href="/#diagnostico">Contar como funciona hoje <span>↗</span></a></div></section>
     </main>
     <SiteFooter/>

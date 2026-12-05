@@ -1,24 +1,12 @@
 import { MotionEffects } from "@/components/MotionEffects";
 import { SiteNav } from "@/components/SiteNav";
 import { SiteFooter } from "@/components/SiteFooter";
-
-const demoClients = [
-  { name: "Google", icon: "https://cdn.simpleicons.org/google/747E8E" },
-  { name: "Microsoft", icon: "https://cdn.simpleicons.org/microsoft/747E8E" },
-  { name: "Amazon", icon: "https://cdn.simpleicons.org/amazon/747E8E" },
-  { name: "Meta", icon: "https://cdn.simpleicons.org/meta/747E8E" },
-  { name: "Apple", icon: "https://cdn.simpleicons.org/apple/747E8E" },
-  { name: "NVIDIA", icon: "https://cdn.simpleicons.org/nvidia/747E8E" },
-  { name: "Adobe", icon: "https://cdn.simpleicons.org/adobe/747E8E" },
-  { name: "Salesforce", icon: "https://cdn.simpleicons.org/salesforce/747E8E" },
-  { name: "IBM", icon: "https://cdn.simpleicons.org/ibm/747E8E" },
-  { name: "Spotify", icon: "https://cdn.simpleicons.org/spotify/747E8E" }
-];
+import { VimiShowcase } from "@/components/VimiShowcase";
 
 export default function SolucoesPage(){
   return <>
     <MotionEffects/><SiteNav/>
-    <main className="marketing-page solutions-page">
+    <main className="marketing-page solutions-page v2-solutions">
       <section className="page-hero solutions-hero">
         <div className="container solutions-hero-grid">
           <div>
@@ -46,12 +34,12 @@ export default function SolucoesPage(){
       <section className="section solutions-showcase" id="solucoes-vimi">
         <div className="container">
           <div className="section-head">
-            <div><span className="eyebrow dark">O ecossistema Vimi</span><h2>Quatro frentes. Uma operação só.</h2></div>
+            <div><span className="eyebrow dark">O ecossistema Vimi</span><h2>Soluções para cada etapa do seu site.</h2></div>
             <p>Você pode começar por uma necessidade específica e evoluir depois. As soluções foram desenhadas para funcionar de forma independente ou conectada.</p>
           </div>
 
           <div className="solution-story">
-            <article className="solution-story-row">
+            <article className="solution-story-row" id="criacao">
               <div className="solution-story-copy">
                 <h2>Presença digital que representa o tamanho do seu negócio.</h2>
                 <p>Sites institucionais, landing pages, e-commerces e experiências digitais com foco em autoridade, clareza e conversão.</p>
@@ -68,9 +56,9 @@ export default function SolucoesPage(){
               </div>
             </article>
 
-            <article className="solution-story-row reverse">
+            <article className="solution-story-row reverse" id="integracoes">
               <div className="solution-story-copy">
-                <h2>Seu site deixa de trabalhar sozinho.</h2>
+                <h2>Integre seu site ao marketing e às vendas.</h2>
                 <p>Conectamos formulários, CRM, WhatsApp, dados e automações para preservar contexto e transformar interações em oportunidades.</p>
                 <ul><li>CRM</li><li>WhatsApp</li><li>Formulários</li><li>Automações</li></ul>
               </div>
@@ -103,7 +91,7 @@ export default function SolucoesPage(){
               </div>
             </article>
 
-            <article className="solution-story-row">
+            <article className="solution-story-row" id="gestao">
               <div className="solution-story-copy">
                 <h2>O site continua vivo depois do lançamento.</h2>
                 <p>Conteúdo, hospedagem, manutenção e atualizações entram em uma rotina contínua, sem transformar cada ajuste em um novo projeto.</p>
@@ -147,9 +135,9 @@ export default function SolucoesPage(){
               </div>
             </article>
 
-            <article className="solution-story-row reverse">
+            <article className="solution-story-row reverse" id="performance">
               <div className="solution-story-copy">
-                <h2>Melhorias guiadas pelo que realmente acontece.</h2>
+                <h2>Descubra onde seu site pode gerar mais negócios.</h2>
                 <p>Performance, SEO, comportamento e conversão ajudam a identificar onde existe espaço real para crescer.</p>
                 <ul><li>Analytics</li><li>SEO</li><li>Conversão</li><li>Experimentação</li></ul>
               </div>
@@ -161,7 +149,7 @@ export default function SolucoesPage(){
                       <small>Performance</small>
                       <b>Visão de crescimento</b>
                     </div>
-                    <span>Últimos 30 dias</span>
+                    <span>Exemplo de relatório</span>
                   </div>
 
                   <div className="performance-kpis">
@@ -189,7 +177,7 @@ export default function SolucoesPage(){
                   <div className="performance-foot">
                     <span><i></i> Conversões</span>
                     <span><i></i> Tendência</span>
-                    <b>Atualizado agora</b>
+                    <b>Dados ilustrativos</b>
                   </div>
                 </div>
               </div>
@@ -198,26 +186,7 @@ export default function SolucoesPage(){
         </div>
       </section>
 
-      <section className="section client-proof-section">
-        <div className="container">
-          <div className="client-proof-head">
-            <div>
-              <span className="eyebrow dark">Prova social</span>
-              <h2>Marcas que inspiram o padrão de excelência da Vimi.</h2>
-            </div>
-            <p>Esta seção é uma simulação visual da versão experimental do projeto. Os logos abaixo são demonstrativos e não representam clientes reais da Vimi.</p>
-          </div>
-
-          <div className="client-logo-grid">
-            {demoClients.map((client)=>(
-              <div className="client-logo-card" key={client.name}>
-                <img src={client.icon} alt="" loading="lazy" />
-                <span>{client.name}</span>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+      <section className="section v2-projects"><div className="container"><div className="v2-section-heading"><div><p className="v2-kicker">Demonstrações</p><h2>Veja como as soluções se aplicam.</h2></div><p>Exemplos conceituais de experiências e integrações para diferentes negócios.</p></div><VimiShowcase/></div></section>
 
       <section className="section conversion-section solution-problems" id="problemas">
         <div className="container">
@@ -239,8 +208,8 @@ export default function SolucoesPage(){
 
       <section className="section soft">
         <div className="container centered-cta">
-          <span className="eyebrow dark">Uma solução, não um pacote fechado</span>
-          <h2>A combinação certa depende do seu momento.</h2>
+          <span className="eyebrow dark">Vamos conversar</span>
+          <h2>Escolha o que sua empresa precisa.</h2>
           <p>A Vimi organiza o que faz sentido agora e deixa a estrutura pronta para evoluir depois.</p>
           <a className="pill primary" href="/#diagnostico">Descobrir meu caminho <span>↗</span></a>
         </div>

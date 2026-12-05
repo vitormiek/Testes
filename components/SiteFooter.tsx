@@ -4,7 +4,7 @@ export function SiteFooter() {
       <div className="container footer-grid">
         <div>
           <a className="wordmark" href="/">vimi</a>
-          <p>Seu site. Sempre evoluindo.</p>
+          <p>Seu site sempre evoluindo</p>
         </div>
         <div>
           <b>Explore</b>
@@ -12,6 +12,7 @@ export function SiteFooter() {
           <a href="/segmentos">Segmentos</a>
           <a href="/ecossistema">Ecossistema</a>
           <a href="/insights">Insights</a>
+<a href="/sobre">Sobre a Vimi</a>
         </div>
         <div>
           <b>Começar</b>

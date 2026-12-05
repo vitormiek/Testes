@@ -44,11 +44,11 @@ const segments=[
 export default function SegmentosPage(){
   return <>
     <MotionEffects/><SiteNav/>
-    <main className="marketing-page segments-page">
+    <main className="marketing-page segments-page v2-segment-page">
       <section className="page-hero page-hero-light">
         <div className="container">
           <span className="eyebrow dark">Segmentos</span>
-          <h1>Não existe um site ideal para todo negócio.</h1>
+          <h1>Sites pensados para o seu setor.</h1>
           <p>A Vimi parte da forma como sua empresa vende, se relaciona e gera valor para desenhar uma presença digital compatível com essa realidade.</p>
           <a className="pill primary" href="/#diagnostico">Falar sobre meu negócio <span>↗</span></a>
         </div>
@@ -57,10 +57,10 @@ export default function SegmentosPage(){
       <section className="section">
         <div className="container segment-page-grid segment-photo-grid">
           {segments.map((segment,i)=>
-            <article className="segment-page-card segment-photo-card" key={segment.title}>
+            <article className="segment-page-card segment-photo-card" id={"segmento-"+(i+1)} key={segment.title}>
               <div className="segment-photo">
                 <img src={segment.image} alt="" loading="lazy" />
-                <span>0{i+1}</span>
+                
               </div>
               <div className="segment-photo-copy">
                 <h2>{segment.title}</h2>
@@ -76,7 +76,7 @@ export default function SegmentosPage(){
       <section className="section dark-section">
         <div className="container centered-cta dark-copy">
           <span className="eyebrow">Mais importante que o setor</span>
-          <h2>É entender como o seu cliente decide.</h2>
+          <h2>Como seus clientes chegam até você?</h2>
           <p>Mesmo dentro de um mesmo segmento, empresas diferentes possuem jornadas, ofertas e maturidades diferentes. É isso que orienta a solução.</p>
           <a className="pill primary" href="/#diagnostico">Conte seu cenário <span>↗</span></a>
         </div>
