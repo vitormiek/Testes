@@ -1,3 +1,8 @@
 "use client";
 import {useEffect} from "react";
-export function MotionEffects(){useEffect(()=>{const nav=document.querySelector<HTMLElement>(".site-nav");const update=()=>nav?.classList.toggle("scrolled",window.scrollY>28);update();window.addEventListener("scroll",update,{passive:true});return()=>window.removeEventListener("scroll",update)},[]);return null;}
+export function MotionEffects(){useEffect(()=>{const nav=document.querySelector<HTMLElement>(".site-nav");const home=document.querySelector<HTMLElement>(".v2-home");const reduce=window.matchMedia("(prefers-reduced-motion: reduce)");const art=home?.querySelector<HTMLElement>("[data-parallax]");let frame=0;
+const update=()=>{nav?.classList.toggle("scrolled",window.scrollY>28);if(art&&!reduce.matches&&window.innerWidth>960){const y=Math.min(window.scrollY*.045,23);art.style.setProperty("--v2-parallax",y+"px")}else art?.style.removeProperty("--v2-parallax")};
+const scroll=()=>{if(frame)return;frame=requestAnimationFrame(()=>{frame=0;update()})};update();window.addEventListener("scroll",scroll,{passive:true});window.addEventListener("resize",scroll);
+let observer:IntersectionObserver|undefined;
+if(home&&!reduce.matches&&"IntersectionObserver" in window){observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add("v2-revealed");observer?.unobserve(e.target)}}),{threshold:.08});home.querySelectorAll(".v2-section-heading,.v2-services .v2-split,.v2-ecosystem .v2-split,.v2-process-interactive,.home-segment-tile,.v2-lab").forEach((el,i)=>{el.classList.add("v2-reveal");(el as HTMLElement).style.setProperty("--v2-reveal-delay",Math.min(i%3*55,110)+"ms");observer?.observe(el)})}
+return()=>{observer?.disconnect();home?.querySelectorAll(".v2-reveal").forEach(el=>el.classList.remove("v2-reveal","v2-revealed"));window.removeEventListener("scroll",scroll);window.removeEventListener("resize",scroll);if(frame)cancelAnimationFrame(frame)}},[]);return null;}
